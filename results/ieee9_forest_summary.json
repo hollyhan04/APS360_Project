@@ -1,0 +1,167 @@
+{
+  "model": "random_forest",
+  "seed": 360,
+  "split_seed": 360,
+  "split_counts": {
+    "train": 2228,
+    "validation": 559,
+    "held_out": 513
+  },
+  "held_out_line": "L89",
+  "held_out_role": "Development holdout",
+  "noise_scale": 0.02,
+  "features": [
+    "RMS_Va",
+    "RMS_Vb",
+    "RMS_Vc",
+    "RMS_Ia",
+    "RMS_Ib",
+    "RMS_Ic",
+    "residual_current_RMS",
+    "magnitude_V0",
+    "magnitude_V1",
+    "magnitude_V2",
+    "magnitude_I0",
+    "magnitude_I1",
+    "magnitude_I2",
+    "cos_I0_V1",
+    "sin_I0_V1",
+    "cos_I2_V1",
+    "sin_I2_V1"
+  ],
+  "outputs": [
+    "A",
+    "B",
+    "C",
+    "ground"
+  ],
+  "label_encoding": {
+    "AG": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "BG": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "CG": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "AB": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "BC": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "CA": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "ABG": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "BCG": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "CAG": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "ABC": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "NF": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "threshold": 0.5,
+  "random_forest_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 50,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 360,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "versions": {
+    "numpy": "2.1.1",
+    "scikit-learn": "1.7.2"
+  },
+  "metrics": {
+    "validation": {
+      "exact_match_accuracy": 0.9964221824686941,
+      "event_macro_f1": 0.9964164112792567,
+      "per_output_accuracy": {
+        "A": 1.0,
+        "B": 0.998211091234347,
+        "C": 0.998211091234347,
+        "ground": 1.0
+      },
+      "unsupported_pattern_count": 0
+    },
+    "held_out": {
+      "exact_match_accuracy": 0.9902534113060428,
+      "event_macro_f1": 0.9903767617177802,
+      "per_output_accuracy": {
+        "A": 1.0,
+        "B": 0.9902534113060428,
+        "C": 1.0,
+        "ground": 1.0
+      },
+      "unsupported_pattern_count": 0
+    },
+    "noisy_validation": {
+      "exact_match_accuracy": 0.9499105545617174,
+      "event_macro_f1": 0.9576896060811275,
+      "per_output_accuracy": {
+        "A": 0.9856887298747764,
+        "B": 0.9838998211091234,
+        "C": 0.9856887298747764,
+        "ground": 0.9910554561717353
+      },
+      "unsupported_pattern_count": 12
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "model": "cnn",
+  "cnn_mode": "report_config",
+  "selection": "Highest clean validation event macro-F1, earliest checkpoint and first configuration on ties",
+  "selected_cnn": {
+    "depth": 2,
+    "width": 32,
+    "kernel": 5,
+    "learning_rate": 0.001,
+    "parameters": 12292,
+    "best_epoch": 29,
+    "validation_accuracy": 1.0,
+    "validation_macro_f1": 1.0,
+    "selected": true
+  },
+  "epochs": 30,
+  "batch_size": 64,
+  "dropout": 0.3,
+  "seed": 360,
+  "split_seed": 360,
+  "split_counts": {
+    "train": 2228,
+    "validation": 559,
+    "held_out": 513
+  },
+  "held_out_line": "L89",
+  "held_out_role": "Development holdout",
+  "noise_scale": 0.02,
+  "max_training_shift": 16,
+  "outputs": [
+    "A",
+    "B",
+    "C",
+    "ground"
+  ],
+  "label_encoding": {
+    "AG": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "BG": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "CG": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "AB": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "BC": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "CA": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "ABG": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "BCG": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "CAG": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "ABC": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "NF": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "threshold": 0.5,
+  "versions": {
+    "numpy": "2.1.1",
+    "torch": "2.14.1"
+  },
+  "metrics": {
+    "validation": {
+      "exact_match_accuracy": 1.0,
+      "event_macro_f1": 1.0,
+      "per_output_accuracy": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "ground": 1.0
+      },
+      "unsupported_pattern_count": 0,
+      "loss": 0.00204299158401694
+    },
+    "held_out": {
+      "exact_match_accuracy": 0.9941520467836257,
+      "event_macro_f1": 0.9946815636470808,
+      "per_output_accuracy": {
+        "A": 1.0,
+        "B": 0.9961013645224172,
+        "C": 1.0,
+        "ground": 0.9941520467836257
+      },
+      "unsupported_pattern_count": 1,
+      "loss": 0.0075158640655160645
+    },
+    "noisy_validation": {
+      "exact_match_accuracy": 1.0,
+      "event_macro_f1": 1.0,
+      "per_output_accuracy": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "ground": 1.0
+      },
+      "unsupported_pattern_count": 0,
+      "loss": 0.0022241415885778573
+    }
+  }
+}
